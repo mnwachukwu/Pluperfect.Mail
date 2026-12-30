@@ -19,22 +19,16 @@ public sealed class PluperfectMailOptions
     public const string Section = "Mail";
 
     /// <summary>
-    /// When set, messages are written here as <c>.eml</c> instead of being delivered.
+    /// Mailpit's address, such as <c>http://localhost:8025</c>. When set, messages go to Mailpit, which keeps them for
+    /// reading on its own page and delivers nothing.
     /// </summary>
     /// <remarks>
-    /// The offline path. A composed message can be opened and read exactly as its recipient would
-    /// see it, with no network, no credentials and no risk of mailing a real person from a
-    /// development machine.
+    /// The development path. A composed message can be read exactly as its recipient would see it, with no credentials
+    /// and no risk of mailing a real person from a development machine.
     ///
-    /// Setting this takes precedence over <see cref="ServerToken"/>. A box configured with both
-    /// writes files and sends nothing, which is why production must leave this empty.
+    /// Setting this takes precedence over <see cref="ServerToken"/>. A box configured with both hands messages to
+    /// Mailpit and sends nothing, which is why production must leave this empty.
     /// </remarks>
-    public string? PickupDirectory { get; set; }
-
-    /// <summary>
-    /// Mailpit's address, such as <c>http://localhost:8025</c>. When set, and no pickup directory is, messages go to
-    /// Mailpit, which keeps them for reading on its own page and delivers nothing.
-    /// </summary>
     public string? MailpitUrl { get; set; }
 
     /// <summary>
@@ -64,7 +58,7 @@ public sealed class PluperfectMailOptions
 }
 
 /// <summary>
-/// Enforces the one rule data annotations cannot express: exactly one transport must be configured.
+/// Enforces the one rule data annotations cannot express: a transport must be configured.
 /// </summary>
 /// <remarks>
 /// Registered with <c>ValidateOnStart</c>, so a box missing its token fails when the unit starts and
@@ -81,11 +75,10 @@ public sealed class PluperfectMailOptionsValidator : IValidateOptions<Pluperfect
     {
         ArgumentNullException.ThrowIfNull(options);
 
-        var hasPickup = !string.IsNullOrWhiteSpace(options.PickupDirectory);
         var hasMailpit = !string.IsNullOrWhiteSpace(options.MailpitUrl);
         var hasToken = !string.IsNullOrWhiteSpace(options.ServerToken);
 
-        if (!hasPickup && !hasMailpit && !hasToken)
+        if (!hasMailpit && !hasToken)
         {
             return ValidateOptionsResult.Fail(ServiceCollectionExtensions.NoTransport);
         }

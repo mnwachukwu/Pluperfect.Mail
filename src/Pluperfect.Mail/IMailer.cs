@@ -6,8 +6,8 @@ namespace Pluperfect.Mail;
 /// <remarks>
 /// One method, deliberately. A caller composes a <see cref="MailRequest"/> and hands it over; which
 /// transport carries it is a deployment decision expressed in configuration, not a choice the call
-/// site makes. That is what lets the same code path be exercised offline, against a directory of
-/// <c>.eml</c> files, and in production against Postmark.
+/// site makes. That is what lets the same code path be exercised in development against Mailpit and
+/// in production against Postmark.
 ///
 /// Implementations throw <see cref="MailDeliveryException"/> when a message cannot be delivered.
 /// Nothing here returns a status code: a caller that wants to know whether mail was sent should
@@ -24,9 +24,9 @@ public interface IMailer
 
 /// <summary>Thrown when a message cannot be delivered.</summary>
 /// <remarks>
-/// One exception type for every transport, so a caller's error handling does not have to know
-/// whether it is talking to a file system or an HTTP API. <see cref="Exception.InnerException"/>
-/// carries the transport's own failure where there is one.
+/// One exception type for every transport, so a caller's error handling does not have to know which
+/// API it is talking to. <see cref="Exception.InnerException"/> carries the transport's own failure
+/// where there is one.
 /// </remarks>
 public sealed class MailDeliveryException : Exception
 {

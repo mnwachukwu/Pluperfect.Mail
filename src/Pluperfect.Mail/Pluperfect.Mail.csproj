@@ -4,7 +4,7 @@
     <RootNamespace>Pluperfect.Mail</RootNamespace>
     <AssemblyName>Pluperfect.Mail</AssemblyName>
     <Authors>Studio TM14</Authors>
-    <Description>Sends application mail through Postmark, or to disk as .eml offline.</Description>
+    <Description>Sends application mail through Postmark, or to Mailpit in development.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -14,8 +14,8 @@
     <PackageReference Include="Microsoft.Extensions.Options" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+    <!-- Neither is used in code. See Directory.Packages.props for what removing them costs. -->
     <PackageReference Include="MimeKit" />
-    <!-- Not used directly: raises MimeKit's Pkcs dependency here and in every consuming project. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 

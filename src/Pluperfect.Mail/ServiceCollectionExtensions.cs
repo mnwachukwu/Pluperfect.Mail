@@ -9,8 +9,8 @@ namespace Pluperfect.Mail;
 public static class ServiceCollectionExtensions
 {
     internal const string NoTransport =
-        "Mail has no transport. Set Mail:ServerToken to send through Postmark, Mail:MailpitUrl to hand messages to "
-        + "Mailpit, or Mail:PickupDirectory to write them to disk instead.";
+        "Mail has no transport. Set Mail:ServerToken to send through Postmark, or Mail:MailpitUrl to hand messages to "
+        + "Mailpit instead.";
 
     private const string PostmarkBaseAddress = "https://api.postmarkapp.com/";
 
@@ -18,10 +18,9 @@ public static class ServiceCollectionExtensions
     /// Adds <see cref="IMailer"/>, selecting a transport from configuration.
     /// </summary>
     /// <remarks>
-    /// The selection rule: <c>Mail:PickupDirectory</c> wins if it is set, and messages are written
-    /// to disk. Then <c>Mail:MailpitUrl</c>, and messages go to Mailpit. Otherwise
-    /// <c>Mail:ServerToken</c> is required and messages go to Postmark. A configuration with none of
-    /// them fails at startup rather than on the first message.
+    /// The selection rule: <c>Mail:MailpitUrl</c> wins if it is set, and messages go to Mailpit.
+    /// Otherwise <c>Mail:ServerToken</c> is required and messages go to Postmark. A configuration
+    /// with neither fails at startup rather than on the first message.
     ///
     /// The choice is made once, here, from configuration read at registration. It is not re-read
     /// per message: a box does not change its mind about whether it can send, and a transport that
@@ -48,12 +47,6 @@ public static class ServiceCollectionExtensions
             ServiceDescriptor.Singleton<IValidateOptions<PluperfectMailOptions>, PluperfectMailOptionsValidator>());
 
         var options = section.Get<PluperfectMailOptions>() ?? new PluperfectMailOptions();
-
-        if (!string.IsNullOrWhiteSpace(options.PickupDirectory))
-        {
-            services.AddSingleton<IMailer, FileMailer>();
-            return services;
-        }
 
         var timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
 

@@ -11,12 +11,6 @@ artifacts/
 *.coverage
 *.coveragexml
 
-# --- Local development -----------------------------------------------------
-# FileMailer writes .eml here when Mail:PickupDirectory points at it. These are
-# real composed messages and can carry whatever a form was filled in with.
-pickup/
-*.eml
-
 # --- Secrets ---------------------------------------------------------------
 # Nothing in this repository needs a token. The Postmark server token is read
 # from the consuming deployment's own configuration on its own box, so a token

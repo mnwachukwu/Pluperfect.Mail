@@ -98,18 +98,6 @@ public sealed class MailpitMailerTests
     }
 
     [Test]
-    public void Registration_prefers_the_pickup_directory_to_Mailpit()
-    {
-        var services = new ServiceCollection();
-        services.AddLogging();
-        services.AddPluperfectMail(Configuration(("Mail:PickupDirectory", Path.GetTempPath()), ("Mail:MailpitUrl", "http://localhost:8025")));
-
-        using var provider = services.BuildServiceProvider();
-
-        provider.GetRequiredService<IMailer>().ShouldBeOfType<FileMailer>();
-    }
-
-    [Test]
     public void Validation_accepts_Mailpit_alone_and_refuses_an_address_that_is_not_http()
     {
         var validator = new PluperfectMailOptionsValidator();

@@ -65,8 +65,8 @@ jobs:
       # analyzer gate. That is where CA1848 and the nullable checks bite.
       - run: dotnet build -c Release --no-restore
 
-      # Everything except [Category("Live")] runs offline against composed .eml
-      # files and an in-memory container — no network, no container, no
+      # Everything except [Category("Live")] runs offline against a fake HTTP
+      # handler and an in-memory container — no network, no container, no
       # credential. The Live tests need a real Postmark server token, which CI
       # deliberately does not have: a repository secret is reachable by every
       # workflow run and everyone who can approve one, and CI has no reason to
