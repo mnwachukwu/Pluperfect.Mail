@@ -179,8 +179,6 @@ license. The packages those bring in carry licenses of their own.
 | [Microsoft.Extensions.Options](https://www.nuget.org/packages/Microsoft.Extensions.Options) | Its settings | [MIT](https://spdx.org/licenses/MIT.html) |
 | [Microsoft.Extensions.Options.ConfigurationExtensions](https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions) | Reading its settings from configuration | [MIT](https://spdx.org/licenses/MIT.html) |
 | [Microsoft.Extensions.Options.DataAnnotations](https://www.nuget.org/packages/Microsoft.Extensions.Options.DataAnnotations) | Checking its settings at start | [MIT](https://spdx.org/licenses/MIT.html) |
-| [MimeKit](https://www.nuget.org/packages/MimeKit) | Not used in code: dropping it invalidates every consumer's `packages.lock.json` | [MIT](https://spdx.org/licenses/MIT.html) |
-| [System.Security.Cryptography.Pkcs](https://www.nuget.org/packages/System.Security.Cryptography.Pkcs) | Not used directly: raises MimeKit's version past two advisories | [MIT](https://spdx.org/licenses/MIT.html) |
 
 ### The tests (`tests/Pluperfect.Mail.Tests`)
 
