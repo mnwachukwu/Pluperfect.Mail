@@ -21,3 +21,7 @@ appsettings.Production.json
 # --- Not ignored, deliberately ---------------------------------------------
 # packages.lock.json IS committed. RestorePackagesWithLockFile is on and CI
 # restores locked, so the lock file is what makes a restore reproducible.
+
+# The working record. Kept out of a public repository: it carries planning, decisions in Matt's own
+# words, and notes about the boxes. It still lives at docs/TaskBoard.md, which is where to look for it.
+docs/TaskBoard.md
